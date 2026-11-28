@@ -24,11 +24,7 @@ class Ec08CatalogMaterial {
         unit: material.unit,
       );
 
-  Map<String, Object> toJson() => {
-    'id': id,
-    'name': name,
-    'unit': unit,
-  };
+  Map<String, Object> toJson() => {'id': id, 'name': name, 'unit': unit};
 
   factory Ec08CatalogMaterial.fromJson(Map<String, dynamic> json) =>
       Ec08CatalogMaterial(
@@ -52,9 +48,11 @@ class Ec08MaterialCatalog {
     try {
       final rows = jsonDecode(saved) as List<dynamic>;
       final catalog = rows
-          .map((item) => Ec08CatalogMaterial.fromJson(
-                Map<String, dynamic>.from(item as Map),
-              ))
+          .map(
+            (item) => Ec08CatalogMaterial.fromJson(
+              Map<String, dynamic>.from(item as Map),
+            ),
+          )
           .toList();
       if (catalog.any((item) => item.id <= 0 || item.name.trim().isEmpty)) {
         throw const FormatException('Invalid material catalog');
@@ -66,19 +64,13 @@ class Ec08MaterialCatalog {
     }
   }
 
-  Future<void> save(
-    int userId,
-    int projectId,
-    List<Material> materials,
-  ) async {
+  Future<void> save(int userId, int projectId, List<Material> materials) async {
     // Validate existing data before writing, to avoid silently masking damage.
     load(userId, projectId);
     if (materials.any((m) => m.projectId != projectId || m.id <= 0)) {
       throw ArgumentError('Materials must belong to the selected project');
     }
-    final rows = materials
-        .map(Ec08CatalogMaterial.fromMaterial)
-        .toList()
+    final rows = materials.map(Ec08CatalogMaterial.fromMaterial).toList()
       ..sort((a, b) => a.name.compareTo(b.name));
     if (rows.map((item) => item.id).toSet().length != rows.length) {
       throw ArgumentError('Duplicated material id');

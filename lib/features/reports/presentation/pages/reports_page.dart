@@ -57,6 +57,7 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
     setState(() => date = nextDate);
     _trackConsultationForDate(nextDate, forceNewAttempt: true);
   }
+
   Widget section(String title, List<String> rows) => Semantics(
     container: true,
     explicitChildNodes: true,
@@ -177,19 +178,14 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
                 icon: const Icon(Icons.chevron_left),
               ),
               TextButton(
-                onPressed: () =>
-                    _selectWeek(WeekRange(DateTime.now()).start),
+                onPressed: () => _selectWeek(WeekRange(DateTime.now()).start),
                 child: Text(context.l10n.currentWeek),
               ),
               IconButton(
                 tooltip: context.l10n.nextWeek,
                 onPressed: date.isBefore(WeekRange(DateTime.now()).start)
                     ? () => _selectWeek(
-                        DateTime(
-                          date.year,
-                          date.month,
-                          date.day + 7,
-                        ),
+                        DateTime(date.year, date.month, date.day + 7),
                       )
                     : null,
                 icon: const Icon(Icons.chevron_right),
