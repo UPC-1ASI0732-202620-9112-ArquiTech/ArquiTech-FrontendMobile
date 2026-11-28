@@ -29,7 +29,8 @@ class InMemoryExperimentEventSink implements ExperimentEventSink {
     _buffer.add(event);
   }
 
-  List<ExperimentEvent> get events => List<ExperimentEvent>.unmodifiable(_buffer);
+  List<ExperimentEvent> get events =>
+      List<ExperimentEvent>.unmodifiable(_buffer);
 
   void clear() => _buffer.clear();
 
@@ -569,9 +570,7 @@ class ExperimentTracker {
   String _safeUtcTimestamp() {
     try {
       final raw = _utcTimestamp();
-      return raw.endsWith('Z')
-          ? raw
-          : DateTime.now().toUtc().toIso8601String();
+      return raw.endsWith('Z') ? raw : DateTime.now().toUtc().toIso8601String();
     } on Object {
       return DateTime.now().toUtc().toIso8601String();
     }
@@ -579,9 +578,10 @@ class ExperimentTracker {
 
   static String _generateOpaqueToken(String prefix) {
     final rng = Random.secure();
-    final hex = List<int>.generate(8, (_) => rng.nextInt(256))
-        .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
-        .join();
+    final hex = List<int>.generate(
+      8,
+      (_) => rng.nextInt(256),
+    ).map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
     return '$prefix-$hex';
   }
 }

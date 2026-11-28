@@ -168,16 +168,17 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
     return null;
   }
 
-  String _quantityLabel(double value) =>
-      value == value.roundToDouble()
-          ? value.toStringAsFixed(0)
-          : value.toString();
+  String _quantityLabel(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toString();
 
   Future<void> _save() async {
     final store = _store;
     if (store == null || _busy) return;
     final material = selectedMaterial;
-    final quantity = double.tryParse(_quantity.text.trim().replaceAll(',', '.'));
+    final quantity = double.tryParse(
+      _quantity.text.trim().replaceAll(',', '.'),
+    );
     if (material == null) {
       setState(() => _error = _DraftError.material);
       return;
@@ -197,28 +198,30 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
     try {
       final now = DateTime.now().toUtc();
       final rng = Random.secure();
-      final token = List<int>.generate(16, (_) => rng.nextInt(256))
-          .map((value) => value.toRadixString(16).padLeft(2, '0'))
-          .join();
-      await store.add(Ec08Draft(
-        id: '${widget.projectId}-$token',
-        projectId: widget.projectId,
-        materialId: material.id,
-        type: _type,
-        quantity: quantity,
-        supplier: _type == 'ENTRY' ? _supplier.text.trim() : '',
-        occurredAt: now,
-        state: 'pending',
-      ));
+      final token = List<int>.generate(
+        16,
+        (_) => rng.nextInt(256),
+      ).map((value) => value.toRadixString(16).padLeft(2, '0')).join();
+      await store.add(
+        Ec08Draft(
+          id: '${widget.projectId}-$token',
+          projectId: widget.projectId,
+          materialId: material.id,
+          type: _type,
+          quantity: quantity,
+          supplier: _type == 'ENTRY' ? _supplier.text.trim() : '',
+          occurredAt: now,
+          state: 'pending',
+        ),
+      );
       if (!mounted) return;
       setState(() {
         _drafts = store.load(widget.projectId);
         _quantity.clear();
         _supplier.clear();
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.ec08DraftSaved)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.ec08DraftSaved)));
     } on Object catch (error) {
       debugPrint('EC08 draft save error: $error');
       if (mounted) setState(() => _error = _DraftError.save);
@@ -241,15 +244,18 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
       final controller = ref.read(
         materialsControllerProvider(widget.projectId).notifier,
       );
-      for (final draft in store.load(widget.projectId).where(
-        (item) => item.state == 'pending',
-      )) {
+      for (final draft
+          in store
+              .load(widget.projectId)
+              .where((item) => item.state == 'pending')) {
         try {
           await controller.syncOfflineMovement(
             draft.materialId,
             OfflineMovementRequest(
               clientRequestId: draft.id,
-              type: draft.type == 'ENTRY' ? MovementType.entry : MovementType.usage,
+              type: draft.type == 'ENTRY'
+                  ? MovementType.entry
+                  : MovementType.usage,
               quantity: draft.quantity,
               supplier: draft.supplier,
               occurredAt: draft.occurredAt,
@@ -320,7 +326,6 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
     }
   }
 
-
   Future<void> _deleteDraft(Ec08Draft draft) async {
     final store = _store;
     if (store == null || _busy) return;
@@ -348,9 +353,8 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
       await store.remove(draft);
       if (!mounted) return;
       setState(() => _drafts = store.load(widget.projectId));
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.ec08DraftDeleted)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.ec08DraftDeleted)));
     } on Object catch (error) {
       debugPrint('EC08 local draft deletion failed: $error');
       if (mounted) setState(() => _error = _DraftError.save);
@@ -444,7 +448,9 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
             const SizedBox(height: 16),
             TextField(
               controller: _quantity,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               decoration: InputDecoration(
                 labelText: context.l10n.ec08Quantity,
                 suffixText: chosen?.unit,
@@ -556,7 +562,10 @@ class _Ec08DraftsPageState extends ConsumerState<Ec08DraftsPage> {
             const SizedBox(height: 8),
           ],
           FilledButton.icon(
-            onPressed: syncEnabled && !_busy && canWrite &&
+            onPressed:
+                syncEnabled &&
+                    !_busy &&
+                    canWrite &&
                     _drafts.any((draft) => draft.state == 'pending')
                 ? _sync
                 : null,

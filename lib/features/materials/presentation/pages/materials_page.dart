@@ -35,7 +35,10 @@ class MaterialsPage extends ConsumerWidget {
       final materials = next.asData?.value;
       if (materials == null || userId == null) return;
       SharedPreferences.getInstance()
-          .then((prefs) => Ec08MaterialCatalog(prefs).save(userId, projectId, materials))
+          .then(
+            (prefs) =>
+                Ec08MaterialCatalog(prefs).save(userId, projectId, materials),
+          )
           .catchError((Object error) {
             debugPrint('Offline material catalog could not be saved: $error');
           });
@@ -50,7 +53,8 @@ class MaterialsPage extends ConsumerWidget {
             IconButton(
               tooltip: context.l10n.ec08PageTitle,
               icon: const Icon(Icons.offline_pin_outlined),
-              onPressed: () => context.push('/projects/$projectId/materials/ec08-drafts'),
+              onPressed: () =>
+                  context.push('/projects/$projectId/materials/ec08-drafts'),
             ),
           IconButton(
             tooltip: context.l10n.history,
