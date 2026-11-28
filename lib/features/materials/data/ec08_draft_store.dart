@@ -98,8 +98,9 @@ class Ec08DraftStore {
 
   Future<void> add(Ec08Draft draft) async {
     final current = load(draft.projectId);
-    if (current.any((item) => item.id == draft.id))
+    if (current.any((item) => item.id == draft.id)) {
       throw StateError('Identificador duplicado');
+    }
     await replace(draft.projectId, [...current, draft]);
   }
 
