@@ -50,6 +50,14 @@ jobs:
       - name: Build debug APK
         run: flutter build apk --debug
 
+      - name: Preserve validated build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-debug-apk-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
   playwright-e2e:
     name: Playwright E2E (disabled - requires isolated test backend)
     runs-on: ubuntu-latest
