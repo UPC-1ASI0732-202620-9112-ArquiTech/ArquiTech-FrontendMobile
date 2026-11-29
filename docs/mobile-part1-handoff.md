@@ -38,7 +38,7 @@ No se introdujo GetX, otro state manager, generadores de modelos ni API mock en 
 Producción por defecto:
 
 ```text
-https://arquitech-backend-production.up.railway.app/api/v1
+https://arquitech-backend-production-295b35f5.up.railway.app/api/v1
 ```
 
 Override de ejecución:
