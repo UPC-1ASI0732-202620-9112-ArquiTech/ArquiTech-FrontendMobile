@@ -13,7 +13,7 @@ flutter run
 
 La base URL de producción vive únicamente en `lib/core/config/app_config.dart`:
 
-`https://arquitech-backend-production-cfc2.up.railway.app/api/v1`
+`https://arquitech-backend-production-295b35f5.up.railway.app/api/v1`
 
 Para ejecutar en Chrome contra producción, usa un puerto fijo permitido por CORS:
 
